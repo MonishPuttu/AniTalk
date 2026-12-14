@@ -28,14 +28,22 @@
 ## Sound
 D minor, 100 bpm; ringtone chimes in key over a quiet pad, drums enter under the conversation, riser + low impact on the logo reveal, soft in-key pops for bubbles/cards, key ticks under typing, closing chime.
 
-## Voice-over version (41s)
-The final `brag.mp4` is the extended cut with narration. Voice: Kokoro TTS (`af_heart`), generated locally. Each scene's timeline was stretched to fit its line (entrances and transitions keep their original speed; only the hold in the middle of each scene slows down), the soundtrack was re-timed to match, and the music ducks under the voice. Some spellings below are written for the voice, e.g. "Ani-Talk", "R-x Check".
+## Recruiter cut (36 s, no narration)
+The current `brag.mp4` is aimed at recruiters and hiring managers: the product story above, then an engineering segment and a "Built by" end card. No voice-over.
 
-| # | Time | Narration |
-|---|------|-----------|
-| 1 | 0.0–3.3s | Your phone rings. It's Madara Uchiha. |
-| 2 | 3.3–12.2s | Pick up, and you're in a real-time voice conversation. He listens, answers in character, and he'll even switch to Japanese mid-call. |
-| 3 | 12.2–19.5s | This is Ani-Talk: a voice-first platform for AI agents, and for your favourite anime characters. |
-| 4 | 19.5–28.0s | Choose Satoru Gojo, Madara, or Zero Two, each with their own personality and voice. Or create a character of your own. |
-| 5 | 28.0–35.0s | Not into anime? Build a custom agent, like a patient math tutor, give it instructions, and start a call. |
-| 6 | 35.0–41.1s | Ani-Talk. Talk to AI like it's a call. Try the live demo today. |
+| Time | Segment |
+|------|---------|
+| 0–18.6 s | Product cut (scenes above) |
+| 18.6–30.2 s | **Under the hood**: architecture (Next.js App Router → tRPC API / Better Auth + Polar → Stream Video / ElevenLabs / Drizzle ORM → Stream webhook / Inngest job) → **Why it's built this way** (3 decisions) → **Stack** |
+| 30.2–32.6 s | Product outro |
+| 32.6–end | **Built by Monish Puttu**: Software engineer · full-stack, AI & ML systems · this project shows Voice AI, Real-time systems, Event-driven backends, Full-stack TypeScript · github.com/monishputtu · monishputtu.com |
+
+Engineering decisions shown:
+1. **End-to-end type safety** — One TypeScript codebase with tRPC: the UI and API can't drift apart.
+2. **Event-driven post-call work** — A webhook queues an Inngest job that summarises the call. Slow LLM work never blocks a request.
+3. **Compose proven real-time infra** — Stream for calls, ElevenLabs voice agents per character, so effort goes into the experience, not audio plumbing.
+
+Stack: Next.js, TypeScript, tRPC, Drizzle ORM, Neon Postgres, Stream Video, ElevenLabs, Inngest, Better Auth, Polar
+Metrics: none (no measured numbers to show)
+
+Sources for re-rendering are in `brag-output/src/` (composition, `tech.config.js`, `audio.json`); rebuild with the `project-showcase` skill's `recruiter_cut.py`.
